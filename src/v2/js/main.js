@@ -29,6 +29,15 @@ const stickyNav = document.getElementById('sticky-nav');
 const mobileBar = document.getElementById('mobile-cta-bar');
 const heroFormCard = document.querySelector('.hero-glass-form-card');
 
+if (heroSection) {
+  document.querySelectorAll('a[href="#campus-video"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      heroSection.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+}
+
 if ('IntersectionObserver' in window) {
   if (heroSection && stickyNav) {
     new IntersectionObserver(([entry]) => {
